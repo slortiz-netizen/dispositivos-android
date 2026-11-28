@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Dispositivos</string>
+    <string name="titulo_pendientes">Mis pendientes</string>
+    <string name="pista_pendiente">Escribe un pendiente</string>
+    <string name="agregar">Agregar</string>
+    <string name="sin_pendientes">Sin pendientes. ¡Buen trabajo!</string>
+    <string name="error_pendiente_vacio">Escribe algo antes de agregar</string>
+    <string name="elegiste">Elegiste: %1$s</string>
+</resources>
