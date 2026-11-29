@@ -1,35 +1,41 @@
 package com.example.dispositivos
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
+import android.widget.GridView
+import android.widget.ListView
 import androidx.appcompat.app.AppCompatActivity
 
-class DetalleActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_detalle)
+        setContentView(R.layout.activity_main)
 
-        val nombre = intent.getStringExtra(EXTRA_NOMBRE).orEmpty()
-        val descripcion = intent.getStringExtra(EXTRA_DESCRIPCION).orEmpty()
-        val icono = intent.getIntExtra(EXTRA_ICONO, 0)
+        val lvDispositivos = findViewById<ListView>(R.id.lvDispositivos)
+        val gvLibros = findViewById<GridView>(R.id.gvLibros)
 
-        findViewById<TextView>(R.id.tvNombre)?.text = nombre
-        findViewById<TextView>(R.id.tvDetalle)?.text = descripcion
-        if (icono != 0) {
-            findViewById<ImageView>(R.id.ivIcono)?.setImageResource(icono)
+        val adaptadorDispositivos = DispositivoAdapter(this, Catalogo.dispositivos)
+        lvDispositivos.adapter = adaptadorDispositivos
+
+        lvDispositivos.setOnItemClickListener { _, _, position, _ ->
+            val d = adaptadorDispositivos.getItem(position)
+            val intent = Intent(this, DetalleActivity::class.java).apply {
+                putExtra(DetalleActivity.EXTRA_NOMBRE, d.nombre)
+                putExtra(DetalleActivity.EXTRA_DESCRIPCION, d.descripcion)
+                putExtra(DetalleActivity.EXTRA_ICONO, d.icono)
+            }
+            startActivity(intent)
         }
 
-        findViewById<Button>(R.id.btnVolver)?.setOnClickListener {
-            finish()
-        }
-    }
-
-    companion object {
-        const val EXTRA_NOMBRE = "extra_nombre"
-        const val EXTRA_DESCRIPCION = "extra_descripcion"
-        const val EXTRA_ICONO = "extra_icono"
+        val listaLibros = listOf(
+            Libro("Clean Code", "Robert C. Martin", R.drawable.ic_telefono),
+            Libro("Kotlin in Action", "Dmitry Jemerov", R.drawable.ic_tablet),
+            Libro("Android Programming", "Bill Phillips", R.drawable.ic_plegable),
+            Libro("The Pragmatic Programmer", "Andrew Hunt", R.drawable.ic_reloj),
+            Libro("Design Patterns", "Erich Gamma", R.drawable.ic_tv),
+            Libro("Refactoring", "Martin Fowler", R.drawable.ic_chromebook)
+        )
+        gvLibros.adapter = LibroAdapter(this, listaLibros)
     }
 }

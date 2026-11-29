@@ -15,7 +15,7 @@ data class Libro(
     @DrawableRes val portada: Int
 )
 
-class libroAdapter(
+class LibroAdapter(
     private val context: Context,
     private val libros: List<Libro>
 ) : BaseAdapter() {
@@ -27,27 +27,19 @@ class libroAdapter(
     }
 
     override fun getCount(): Int = libros.size
-    override fun getItem(position: Int): Any = libros[position]
+    override fun getItem(position: Int): Libro = libros[position]
     override fun getItemId(position: Int): Long = position.toLong()
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val celda: View
-        val holder: ViewHolder
+        val celda = convertView ?: LayoutInflater.from(context)
+            .inflate(R.layout.item_libro, parent, false)
+            .also { it.tag = ViewHolder(it) }
 
-        if (convertView == null) {
-            celda = LayoutInflater.from(context).inflate(R.layout.item_libro, parent, false)
-            holder = ViewHolder(celda)
-            celda.tag = holder
-        } else {
-            celda = convertView
-            holder = convertView.tag as ViewHolder
-        }
-
+        val h = celda.tag as ViewHolder
         val libro = libros[position]
-        holder.ivPortada.setImageResource(libro.portada)
-        holder.tvTitulo.text = libro.titulo
-        holder.tvAutor.text = libro.autor
-
+        h.ivPortada.setImageResource(libro.portada)
+        h.tvTitulo.text = libro.titulo
+        h.tvAutor.text = libro.autor
         return celda
     }
 }
