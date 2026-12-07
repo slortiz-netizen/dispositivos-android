@@ -1,48 +1,67 @@
 package com.example.dispositivos
 
-import android.content.Context
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.BaseAdapter
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 
 class DispositivoAdapter(
-    private val context: Context,
-    private val datos: List<Dispositivo>
-) : BaseAdapter() {
+    private val datos: MutableList<Dispositivo>,
+    private val alTocar: (Dispositivo) -> Unit,
+    private val alQuitar: (Dispositivo, Int) -> Unit
+) : RecyclerView.Adapter<DispositivoAdapter.VH>() {
 
-    private class ViewHolder(v: View) {
-        val ivIcono: ImageView = v.findViewById(R.id.ivIcono)
-        val tvNombre: TextView = v.findViewById(R.id.tvNombre)
-        val tvDescripcion: TextView = v.findViewById(R.id.tvDescripcion)
+    class VH(v: View) : RecyclerView.ViewHolder(v) {
+        val icono: ImageView = v.findViewById(R.id.ivIcono)
+        val nombre: TextView = v.findViewById(R.id.tvNombre)
+        val desc: TextView = v.findViewById(R.id.tvDescripcion)
     }
 
-    override fun getCount() = datos.size
-    override fun getItem(position: Int) = datos[position]
-    override fun getItemId(position: Int) = position.toLong()
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
+        Log.d("DispositivoAdapter", "Creando ViewHolder")
+        val v = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_dispositivo_card, parent, false)
+        return VH(v)
+    }
 
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val fila: View
-        val holder: ViewHolder
-
-        if (convertView == null) {
-            Log.d("DispositivoAdapter", "Inflando fila para la posición $position")
-            fila = LayoutInflater.from(context).inflate(R.layout.item_dispositivo, parent, false)
-            holder = ViewHolder(fila)
-            fila.tag = holder
-        } else {
-            fila = convertView
-            holder = convertView.tag as ViewHolder
-        }
-
+    override fun onBindViewHolder(h: VH, position: Int) {
         val d = datos[position]
-        holder.ivIcono.setImageResource(d.icono)
-        holder.tvNombre.text = d.nombre
-        holder.tvDescripcion.text = d.descripcion
+        h.icono.setImageResource(d.icono)
+        h.nombre.text = d.nombre
+        h.desc.text = d.descripcion
 
-        return fila
+        h.itemView.setOnClickListener { alTocar(d) }
+
+        h.itemView.setOnLongClickListener {
+            val pos = h.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION) {
+                quitar(pos)
+            }
+            true
+        }
+    }
+
+    override fun getItemCount(): Int = datos.size
+
+    fun agregar(d: Dispositivo) {
+        datos.add(0, d)
+        notifyItemInserted(0)
+    }
+
+    fun quitar(pos: Int) {
+        if (pos in datos.indices) {
+            val eliminado = datos.removeAt(pos)
+            notifyItemRemoved(pos)
+            alQuitar(eliminado, pos)
+        }
+    }
+
+    fun insertarEn(pos: Int, d: Dispositivo) {
+        val indice = pos.coerceIn(0, datos.size)
+        datos.add(indice, d)
+        notifyItemInserted(indice)
     }
 }
