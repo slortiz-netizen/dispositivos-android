@@ -1,43 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="12dp">
 
-    <TextView
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnModo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Tipos de dispositivos Android"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:paddingBottom="6dp" />
+        android:text="@string/ver_cuadricula" />
 
-    <ListView
-        android:id="@+id/lvDispositivos"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <TextView
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPendientes"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Catálogo de libros"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:paddingTop="8dp"
-        android:paddingBottom="6dp" />
+        android:layout_marginTop="8dp"
+        android:text="@string/titulo_pendientes" />
 
-    <GridView
-        android:id="@+id/gvLibros"
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/etNuevo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/pista_nuevo"
+            android:inputType="textCapSentences"
+            android:autofillHints="" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAgregar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/agregar" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDispositivos"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:numColumns="auto_fit"
-        android:columnWidth="160dp"
-        android:verticalSpacing="8dp"
-        android:horizontalSpacing="8dp"
-        android:stretchMode="columnWidth" />
+        android:layout_marginTop="8dp" />
 
 </LinearLayout>

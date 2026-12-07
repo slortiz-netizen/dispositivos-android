@@ -1,9 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Dispositivos</string>
+
+    <string name="ver_cuadricula">Ver en cuadrícula</string>
+    <string name="ver_lista">Ver en lista</string>
+    <string name="agregar">Agregar</string>
+    <string name="pista_nuevo">Nombre del dispositivo</string>
+    <string name="descripcion_nueva">Agregado por el usuario</string>
+
+    <string name="error_pendiente_vacio">Escribe un pendiente</string>
+    <string name="elegiste">Elegiste: %1$s</string>
     <string name="titulo_pendientes">Mis pendientes</string>
     <string name="pista_pendiente">Escribe un pendiente</string>
-    <string name="agregar">Agregar</string>
     <string name="sin_pendientes">Sin pendientes. ¡Buen trabajo!</string>
-    <string name="error_pendiente_vacio">Escribe algo antes de agregar</string>
-    <string name="elegiste">Elegiste: %1$s</string>
 </resources>
